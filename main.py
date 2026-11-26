@@ -21,7 +21,7 @@ pygame.init()
 pygame.mixer.init()
 display = pygame.display.set_mode((width, height))
 previous = []
-pygame.mixer.music.load("Assets/Soundtrack.mp3")
+pygame.mixer.music.load("Assets/Soundtrack.wav")
 pygame.mixer.music.play(-1,0,26000)
 
 while not started:
@@ -32,7 +32,7 @@ while running:
   levelNumber=LevelMenu(display)
   if levelNumber:
     display.fill("black")
-    mymap,player,battery,gate = loadLevel(levelNumber)
+    mymap,player,battery,gate,texts = loadLevel(levelNumber)
     pygame.display.flip()
     levelrunning = True
   else:
@@ -40,10 +40,15 @@ while running:
     break
   while levelrunning:
     flags = pygame.display.get_surface().get_flags()
-    running,test,previous,won = getInputs(player,battery,mymap,gate,test,previous,won)      
-    display.fill("black")
+    running,test,previous,won = getInputs(player,battery,mymap,gate,test,previous,won,texts)      
+    display.fill("gray44")
     mymap.drawGrid(display)
     player.drawPlayer(display)
+    if len(texts) >= 1:
+      if texts[len(texts) - 1].GetFullfilled():
+        texts.remove(texts[len(texts) - 1])
+      else:
+        texts[len(texts) - 1].draw(display)
     pygame.display.update()
     if won:
       if player.Position() == gate.Position():

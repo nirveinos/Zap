@@ -15,7 +15,7 @@ def StartingScreen(display):
     button = pygame.Rect(startingButtonx, startingButtony, startx, starty)
     pygame.display.set_caption("Starting Screen")
     font = pygame.font.Font("Assets/ElectricKicksItalic-PKW5g.ttf",128)
-    logo = font.render("ZAP!",True,"white")
+    logo = font.render("ZAP!",True,"yellow")
 
     started = False
 
@@ -37,7 +37,10 @@ def StartingScreen(display):
     return started
     
 
-def getInputs(player,battery,mymap,gate,test,previous,won):
+def getInputs(player,battery,mymap,gate,test,previous,won,texts):
+    current_text = None
+    if len(texts) >= 1:
+      current_text = texts[len(texts) -1]
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
           return False,True,previous,won
@@ -78,6 +81,9 @@ def getInputs(player,battery,mymap,gate,test,previous,won):
                 item.bendWire()
           elif event.key == pygame.K_F11:
              pygame.display.toggle_fullscreen()
+          if current_text:
+            if event.key in current_text.Condition():
+              current_text.Fullfilled()
     return True,test,previous,won
 
 def LevelMenu(display):
@@ -96,9 +102,9 @@ def LevelMenu(display):
         else:
            y = 300
            x = 50+ 200 * (i-8)
-        buttons[levelNumber] = pygame.Rect(x, y, 50, 50)
+        buttons[levelNumber] = pygame.Rect(x, y, 75, 50)
 
-    font = pygame.font.Font(None, 36)
+    font = pygame.font.Font(None, 29)
     running = True
 
     while running:
@@ -110,14 +116,13 @@ def LevelMenu(display):
                 for levelNumber, button in buttons.items():
                     if button.collidepoint(event.pos):
                         buttonClick.play()
-                        print(levelNumber)
                         return levelNumber
                 if closeButton.collidepoint(event.pos):
                    return None
             if event.type == pygame.KEYDOWN:
                if event.key == pygame.K_F11:
                   pygame.display.toggle_fullscreen()
-        display.fill("black")
+        display.fill("gray44")
 
         for levelNumber, button in buttons.items():
             colour = "blue"
@@ -128,7 +133,7 @@ def LevelMenu(display):
             pygame.draw.circle(display,"red",(745,45),15)
 
             text = font.render(
-                f"Level {levelNumber}", True, "white"
+                f"Level\n    {levelNumber}", True, "white"
             )
 
             display.blit(text, text.get_rect(center=button.center))

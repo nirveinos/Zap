@@ -142,3 +142,32 @@ class Gate():
     self.__opened = False
   def Position(self):
     return self.__location
+
+class TextBox():
+  def __init__(self,position,size,text,conditon):
+    self.__text = text
+    self.__position = position
+    self.__size = size
+    self.__rect = position + size
+    match conditon:
+      case "m":
+        self.__condition = [pygame.K_w,pygame.K_a,pygame.K_s,pygame.K_d]
+      case "r":
+        self.__condition = [pygame.K_r]
+      case "b":
+        self.__condition = [pygame.K_b]
+    self.__fulfilled = False
+  def draw(self,display):
+    pygame.draw.rect(display,"blue",self.__rect,border_radius=20)
+    font = pygame.font.Font(None,40)
+    text = font.render(self.__text,True,"white")
+    display.blit(text,(self.__position[0],self.__position[1]+self.__size[1]/2 - 20))
+
+  def Condition(self):
+    return self.__condition
+
+  def Fullfilled(self):
+    self.__fulfilled = True
+
+  def GetFullfilled(self):
+    return self.__fulfilled

@@ -1,4 +1,4 @@
-from puzzles import Wire,Resistor,Battery,Gate
+from puzzles import Wire,Resistor,Battery,Gate,TextBox
 from mapManager import Map,Wall
 from Player import Player
 levels = {
@@ -21,8 +21,11 @@ levels = {
         ],
         "walls" : [
             (1,1)
+        ],
+        "Text" : [
+            ((450,150),(200,100),"Press R to \nrotate Wires","r"),
+            ((450,150),(200,100),"Move arround \nusing WASD","m")
         ]
-
     },
     2 : None,
     3: None,
@@ -36,6 +39,7 @@ levels = {
 
 def loadLevel(level):
     levelData = levels[level]
+    texts = []
     mymap = Map(levelData["map"][0],levelData["map"][1])
     player = Player(mymap)
     battery = Battery(levelData["battery"][0],mymap,levelData["battery"][1])
@@ -46,5 +50,8 @@ def loadLevel(level):
         Resistor(resistor[0],resistor[1],mymap,resistor[2])
     for wall in levelData["walls"]:
         Wall(mymap,wall)
+    for text in levelData["Text"]:
+        a = TextBox(text[0],text[1],text[2],text[3])
+        texts.append(a)
     mymap.updateWires()
-    return mymap,player,battery,gate
+    return mymap,player,battery,gate,texts

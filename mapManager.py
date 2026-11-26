@@ -17,7 +17,8 @@ class Map():
     self.HorizontalWireG = pygame.image.load("Assets/Horizontal_WireG.png")
     self.Horizontalresistor = pygame.image.load("Assets/HorizontalResistor.png")
     self.VerticalResistor = pygame.image.load("Assets/Vertical_resistor.png")  
-    self.BatteryImage = pygame.image.load("Assets/Battery.png")                                   
+    self.BatteryImage = pygame.image.load("Assets/Battery.png") 
+    self.WallImage = pygame.image.load("Assets/wall.png")                                  
   def Grid(self):
     return self.__grid
   
@@ -123,9 +124,7 @@ class Map():
             screen.blit(object,(self.__cellSize * (r) + self.__offsetx + 20,self.__cellSize * (i) + self.__offsety + 20))
             screen.blit(text,textpos)
           elif isinstance(item,Wall):
-            object = pygame.Surface((100,100))
-            object.fill("purple")
-            screen.blit(object,(self.__cellSize * r + self.__offsetx, self.__cellSize * i + self.__offsety))
+            screen.blit(self.WallImage,(self.__cellSize * r + self.__offsetx, self.__cellSize * i + self.__offsety))
 class Wall():
   def __init__(self,map,position):
     self.__position = position
