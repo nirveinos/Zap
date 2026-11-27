@@ -18,7 +18,9 @@ class Map():
     self.Horizontalresistor = pygame.image.load("Assets/HorizontalResistor.png")
     self.VerticalResistor = pygame.image.load("Assets/Vertical_resistor.png")  
     self.BatteryImage = pygame.image.load("Assets/Battery.png") 
-    self.WallImage = pygame.image.load("Assets/wall.png")                                  
+    self.WallImage = pygame.image.load("Assets/wall.png") 
+    self.openGate = pygame.image.load("Assets/OpenGate.png")  
+    self.closedGate = pygame.image.load("Assets/ClosedGate.png")                               
   def Grid(self):
     return self.__grid
   
@@ -113,15 +115,14 @@ class Map():
             screen.blit(self.BatteryImage,(self.__cellSize * (r) + self.__offsetx + 20,self.__cellSize * (i) + self.__offsety + 20))
             screen.blit(text,textpos)
           elif isinstance(item,Gate):
-            object = pygame.Surface((60,60))
             if item.opened():
-              object.fill("green")
+              screen.blit(self.openGate,(self.__cellSize * (r) + self.__offsetx,self.__cellSize * (i) + self.__offsety))
             else:
-              object.fill("white")
+              screen.blit(self.closedGate,(self.__cellSize * (r) + self.__offsetx,self.__cellSize * (i) + self.__offsety))
             font = pygame.font.Font(None,32)
-            text = font.render(f"{item.Needed()}", True ,"black")
-            textpos = text.get_rect(centerx=self.__cellSize * (r) + self.__offsetx + 50, y=self.__cellSize * (i) + self.__offsety + 50)
-            screen.blit(object,(self.__cellSize * (r) + self.__offsetx + 20,self.__cellSize * (i) + self.__offsety + 20))
+            text = font.render(f"{item.Needed()}", True ,"white")
+            textpos = text.get_rect(centerx=self.__cellSize * (r) + self.__offsetx + 50, y=self.__cellSize * (i) + self.__offsety + 40)
+            
             screen.blit(text,textpos)
           elif isinstance(item,Wall):
             screen.blit(self.WallImage,(self.__cellSize * r + self.__offsetx, self.__cellSize * i + self.__offsety))

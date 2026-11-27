@@ -51,6 +51,7 @@ def getInputs(player,battery,mymap,gate,test,previous,won,texts):
             mymap.updateWires()
             if test:
               won,previous = runLevel(mymap)
+              print(f"won: {won}")
               test = False
             else:
               for wire in previous:
@@ -85,7 +86,29 @@ def getInputs(player,battery,mymap,gate,test,previous,won,texts):
             if event.key in current_text.Condition():
               current_text.Fullfilled()
     return True,test,previous,won
-
+def LevelOverScreen(display,levelNumber,timetaken,FastestTime):
+  rect = pygame.Rect(300,100,200,400)
+  continueButton = pygame.Rect(325,400,150,50)
+  font = pygame.font.Font(None,25)
+  LevelOverText = font.render(f"Level {levelNumber} Completed!",True,"yellow")
+  statsText1 = font.render(f"Time taken: {timetaken:.1f}",True,"white")
+  statsText2 = font.render(f"Fastest time: {FastestTime:.1f}",True,"white")
+  continueText = font.render("Continue",True,"white")
+  pygame.draw.rect(display,"black",rect,border_radius=15)
+  display.blit(LevelOverText,(325,150))
+  display.blit(statsText1,(325,200))
+  display.blit(statsText2,(325,250))
+  pygame.draw.rect(display,"blue",continueButton,border_radius=15)
+  display.blit(continueText,continueText.get_rect(center=continueButton.center))
+  pygame.display.flip()
+  for event in pygame.event.get():
+    if event.type == pygame.QUIT:
+      return True
+    if event.type == pygame.MOUSEBUTTONDOWN:
+      if continueButton.collidepoint(event.pos):
+        buttonClick.play()
+        return True
+  return False
 def LevelMenu(display):
     pygame.mixer.init()
     buttons = {}

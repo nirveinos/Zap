@@ -3,7 +3,7 @@ pygame.init()
 from mapManager import Wall
 class Player():
     def __init__(self,map):
-        self.__position = (0,0)
+        self.__position = [0,0]
         self.__sizex = map.Height()
         self.__map = map
         self.__sizey = map.Columns()#
@@ -22,7 +22,7 @@ class Player():
         new_col = col + dy
         if (0 <= new_row < len(self.__grid) and
             0 <= new_col < len(self.__grid[0]) and not isinstance(self.__map.Grid()[new_row][new_col],Wall)):
-            self.__position = (new_row, new_col)
+            self.__position = [new_row, new_col]
             self.__grid[new_row][new_col] = 1
             if self.__position[0] > self.numrows:
                 self.__map.setOffset(0,-100)

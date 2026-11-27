@@ -1,44 +1,12 @@
 from puzzles import Wire,Resistor,Battery,Gate,TextBox
 from mapManager import Map,Wall
 from Player import Player
-levels = {
-    1 : {
-        "completed" : False,
-        "map" : [10,10],
-        "battery" : (10,(0,0)),
-        "gate" : ((3,1),3),
-        "wires" : [
-            ((1, 0), ["LEFT", "DOWN"]),
-            ((2, 0), ["LEFT", "RIGHT"]),
-            ((2, 1), ["LEFT", "DOWN"]),
-            ((2,2),["RIGHT","DOWN"]),
-            ((2,3),["LEFT","RIGHT"]),
-            ((3,3),["RIGHT","UP"]),
-
-        ],
-        "resistors" : [
-            ((3,2),["LEFT","UP"],1)
-        ],
-        "walls" : [
-            (1,1)
-        ],
-        "Text" : [
-            ((450,150),(200,100),"Press R to \nrotate Wires","r"),
-            ((450,150),(200,100),"Move arround \nusing WASD","m")
-        ]
-    },
-    2 : None,
-    3: None,
-    4:None,
-    5:None,
-    6:None,
-    7:None,
-    8:None,
-    9:None
-}
-
+from copy import deepcopy
+import json
+with open("saveFile.json", "r") as file:
+    levels = json.load(file)
 def loadLevel(level):
-    levelData = levels[level]
+    levelData = deepcopy(levels[level])
     texts = []
     mymap = Map(levelData["map"][0],levelData["map"][1])
     player = Player(mymap)
