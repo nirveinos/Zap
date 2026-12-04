@@ -11,14 +11,27 @@ class Wire():
     self.__resistance = 1
     self.__current = 0
     self.__facing = facing
+
+  
   def __str__(self,):
     return "wire"
-
+  #getter methods
   def resistance(self):
     return self.__resistance
 
   def setRessistance(self,value):
     self.__resistance = value
+
+  def connections(self):
+    return self.__connections
+
+  def Current(self):
+    return self.__current
+  
+  def location(self):
+    return self.__location
+  
+  # checks slots around wire in the direction its facing and then sees if it can connect to it
   def connect(self):
     col,row = self.__location
     grid = self.__map.Grid()
@@ -50,15 +63,7 @@ class Wire():
         elif isinstance(target,Gate):
           self.__connections[idx] = target
 
-  def connections(self):
-    return self.__connections
-
-  def Current(self):
-    return self.__current
-  
-  def location(self):
-    return self.__location
-  
+  # turns the wire 
   def turnWire(self):
     clockwise = {
       "UP" : "RIGHT",
@@ -73,6 +78,8 @@ class Wire():
     self.__current = self.__current ^ 1
   def facing(self):
     return self.__facing
+
+  #bends the wire
   def bendWire(self):
     bends = {
       "UP" : "DOWN",
@@ -88,11 +95,16 @@ class Wire():
     else:
       self.__facing[1] = bends[self.__facing[0]] 
 
+
+
+#subclass of wire with a set ressistance 
 class Resistor(Wire):
   def __init__(self,location,facing,map,resistance):
     super().__init__(location,facing,map)
     super().setRessistance(resistance)
 
+
+#battery class 
 class Battery():
   def __init__(self,charge,map,location):
     self.__location = location
@@ -100,23 +112,30 @@ class Battery():
     self.__charge = charge
     self.__map.Place(self.__location,self)
     self.__wiresConnected = []
-
+  # returns the value of current each wire gets 
   def discharge(self):
     if self.__wiresConnected:
       return self.__charge/len(self.__wiresConnected)
     else:
       return self.__charge
+
+  #getter methods  
   def location(self):
     return self.__location
+  
+  def connections(self):
+    return self.__wiresConnected
+
+  #connect and disconnect wires
   def connectWire(self,wire):
     if wire not in self.__wiresConnected and wire:
       self.__wiresConnected.append(wire)
+  
   def disconnect(self,wire):
     if wire in self.__wiresConnected:
       self.__wiresConnected.remove(wire)
-  def connections(self):
-    return self.__wiresConnected
   
+#class for the gate 
 class Gate():
   def __init__(self, location, map,chargerequired):
     self.__location = location
@@ -125,24 +144,32 @@ class Gate():
     self.__chargerequired = chargerequired
     self.__opened = False
     self.__needed = self.__chargerequired
+
+  # check if the current is enough to open the gate
   def checkOpened(self,charge):
     if charge == self.__chargerequired:
       self.__opened = True
     else:
       self.__opened = False
     self.__needed = self.__chargerequired - charge
+
+  #getter methods
   def opened(self):
     return self.__opened
 
   def Needed(self):
     return self.__needed
 
-  def reset(self):
-    self.__needed = self.__chargerequired
-    self.__opened = False
   def Position(self):
     return self.__location
 
+  #reset the gate
+  def reset(self):
+    self.__needed = self.__chargerequired
+    self.__opened = False
+
+
+#textbox class for tutorial levels 
 class TextBox():
   def __init__(self,position,size,text,conditon):
     self.__text = text
